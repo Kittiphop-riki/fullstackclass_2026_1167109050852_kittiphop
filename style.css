@@ -1,0 +1,147 @@
+:root {
+  --paper: #eef0f8;
+  --ink: #1b1f3b;
+  --muted: #565b7a;
+  --pink: #ff5c8a;
+  --mint: #2ec4b6;
+  --sun: #ffd166;
+  --white: #ffffff;
+  --line: #1b1f3b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+h1, h2, h3 { font-family: "Prompt", "Sarabun", sans-serif; line-height: 1.25; }
+
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------- header ---------- */
+.site-header { border-bottom: 2px solid var(--line); background: var(--white); }
+.site-header .wrap {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1rem; padding-bottom: 1rem; gap: 1rem; flex-wrap: wrap;
+}
+.brand { font-family: "Prompt", sans-serif; font-weight: 700; text-decoration: none; }
+.nav { display: flex; gap: 0.5rem; list-style: none; }
+.nav a {
+  display: block; padding: 0.35rem 1rem; text-decoration: none;
+  border: 2px solid transparent; border-radius: 999px; font-weight: 500;
+}
+.nav a:hover { border-color: var(--line); }
+.nav a[aria-current="page"] { background: var(--ink); color: var(--white); }
+
+/* ---------- hero ---------- */
+.hero { padding: 4rem 0 3rem; }
+.hero .wrap {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center;
+}
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.01em; }
+.hero h1 span { display: block; }
+.hero p.lead { margin-top: 1.25rem; max-width: 32rem; color: var(--muted); }
+
+.btn {
+  display: inline-block; margin-top: 1.75rem; padding: 0.7rem 1.6rem;
+  background: var(--pink); color: var(--ink); font-weight: 700; font-family: "Prompt", sans-serif;
+  border: 2px solid var(--line); border-radius: 10px; text-decoration: none; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--line); font-size: 1rem;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--line); }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--line); }
+
+/* student ID card — the one memorable element */
+.id-card {
+  background: var(--white); border: 2px solid var(--line); border-radius: 14px;
+  box-shadow: 8px 8px 0 var(--ink); transform: rotate(2deg); overflow: hidden;
+  max-width: 340px; justify-self: center; width: 100%;
+}
+.id-top {
+  background: var(--mint); border-bottom: 2px solid var(--line);
+  padding: 0.6rem 1.1rem; font-family: "Prompt", sans-serif; font-weight: 600; font-size: 0.9rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.id-top i { width: 36px; height: 8px; background: var(--ink); border-radius: 99px; display: block; }
+.id-body { padding: 1.25rem 1.1rem 1.4rem; text-align: center; }
+.avatar {
+  width: 112px; height: 112px; margin: 0 auto 0.9rem; border-radius: 50%;
+  background: var(--sun); border: 2px solid var(--line);
+  display: grid; place-items: center;
+  font-family: "Prompt", sans-serif; font-weight: 800; font-size: 2.6rem;
+}
+.id-body h2 { font-size: 1.25rem; }
+.id-body .code { margin-top: 0.4rem; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.95rem; color: var(--muted); }
+.id-bar { height: 34px; margin: 1rem 1.1rem 1.1rem; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 10px); }
+
+/* ---------- sections ---------- */
+section { padding: 3rem 0; }
+section h2.title { font-size: 1.9rem; margin-bottom: 1.5rem; }
+
+.edu {
+  background: var(--white); border: 2px solid var(--line); border-radius: 14px; padding: 1.75rem;
+  display: grid; grid-template-columns: 6px 1fr; gap: 1.5rem;
+}
+.edu::before { content: ""; background: var(--pink); border-radius: 99px; }
+.edu dl { display: grid; grid-template-columns: 9rem 1fr; gap: 0.6rem 1rem; }
+.edu dt { color: var(--muted); }
+.edu dd { font-weight: 600; }
+
+.hobbies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.hobby { border: 2px solid var(--line); border-radius: 14px; padding: 1.5rem; background: var(--white); }
+.hobby:nth-child(1) { background: var(--sun); }
+.hobby:nth-child(2) { background: var(--mint); }
+.hobby:nth-child(3) { background: var(--pink); }
+.hobby h3 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+.hobby p { font-size: 0.98rem; }
+
+/* ---------- contact page ---------- */
+.contact { padding: 3.5rem 0 4rem; }
+.contact .wrap { max-width: 640px; }
+.contact h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+.contact .lead { color: var(--muted); margin: 0.6rem 0 2rem; }
+
+form {
+  background: var(--white); border: 2px solid var(--line); border-radius: 14px;
+  padding: 1.75rem; box-shadow: 8px 8px 0 var(--ink);
+}
+.field { margin-bottom: 1.25rem; }
+label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+input, textarea {
+  width: 100%; padding: 0.65rem 0.8rem; font: inherit; color: inherit;
+  border: 2px solid var(--line); border-radius: 8px; background: var(--paper);
+}
+textarea { min-height: 150px; resize: vertical; }
+input:focus, textarea:focus { outline: 3px solid var(--sun); outline-offset: 0; background: var(--white); }
+.field.invalid input, .field.invalid textarea { border-color: #c81e4a; background: #fff0f4; }
+.error { display: none; color: #c81e4a; font-size: 0.92rem; margin-top: 0.3rem; font-weight: 500; }
+.field.invalid .error { display: block; }
+form .btn { margin-top: 0.25rem; }
+
+.site-footer { border-top: 2px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: 0.95rem; background: var(--white); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .id-card { transform: none; }
+  .hobbies { grid-template-columns: 1fr; }
+  .edu dl { grid-template-columns: 1fr; gap: 0; }
+  .edu dd { margin-bottom: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}

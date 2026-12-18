@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ติดต่อ | กิตติภพ สังข์วิเศษ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">กิตติภพ สังข์วิเศษ</a>
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav">
+          <li><a href="index.html">ประวัติส่วนตัว</a></li>
+          <li><a href="contact.html" aria-current="page">ติดต่อ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contact">
+    <div class="wrap">
+      <h1>ติดต่อผม</h1>
+      <p class="lead">กรอกข้อมูลให้ครบทุกช่อง แล้วกดส่งข้อความ</p>
+
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">ชื่อ-นามสกุล</label>
+          <input type="text" id="name" name="name" autocomplete="name">
+          <p class="error">กรุณากรอกชื่อ-นามสกุล</p>
+        </div>
+
+        <div class="field">
+          <label for="email">อีเมล</label>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <p class="error">กรุณากรอกอีเมลให้ถูกต้อง เช่น name@example.com</p>
+        </div>
+
+        <div class="field">
+          <label for="subject">หัวข้อ</label>
+          <input type="text" id="subject" name="subject">
+          <p class="error">กรุณากรอกหัวข้อ</p>
+        </div>
+
+        <div class="field">
+          <label for="message">ข้อความ</label>
+          <textarea id="message" name="message"></textarea>
+          <p class="error">กรุณากรอกข้อความ</p>
+        </div>
+
+        <button type="submit" class="btn">ส่งข้อความ</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 กิตติภพ สังข์วิเศษ · มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
