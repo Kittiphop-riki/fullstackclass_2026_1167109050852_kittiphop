@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ร้านลูกอมโหลแก้ว</title>
+<meta name="claude:search" content="หน้าร้านขายลูกอมออนไลน์ภาษาไทย ค้นหาและกรองสินค้าตามประเภทกับราคา เพิ่มสินค้าใหม่ หยิบใส่ตะกร้าและดูราคารวม โทนสีมิ้นต์และชมพูสดใส (candy shop)">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dff3ec;--card:#fff;--ink:#3b1f47;--pink:#c92a6a;--line:#b5dccf;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#201529;--card:#2e203a;--ink:#f6ecfa;--pink:#ff85b3;--line:#503c60;--on:#201529;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#201529;--card:#2e203a;--ink:#f6ecfa;--pink:#ff85b3;--line:#503c60;--on:#201529;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,sans-serif}
+main{max-width:1050px;margin:auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 290px;align-items:start}
+header{grid-column:1/-1}
+h1,h2,h3{font-family:Mali,cursive;margin:0}
+h1{font-size:2.4rem;color:var(--pink)}
+h2,h3{font-size:1.15rem}
+.box,.item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 10px;min-width:0}
+button{cursor:pointer;font-weight:600}
+button.main{background:var(--pink);border-color:var(--pink);color:var(--on)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.row>*{flex:1 1 110px}
+#grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-bottom:20px}
+.item{display:grid;gap:6px;text-align:center}
+.candy{width:70px;height:70px;border-radius:50%;margin:8px auto;background:repeating-conic-gradient(var(--c) 0 30deg,#fff 0 60deg);border:4px solid var(--c)}
+.price{font-size:1.3rem;font-weight:600}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.line{display:flex;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0}
+.line span{flex:1}
+.line button{padding:0 10px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>ร้านลูกอมโหลแก้ว</h1>หวาน เปรี้ยว เย็นซ่า เลือกได้ตามใจ</header>
+<section>
+  <div class="row">
+    <input id="q" type="search" placeholder="ค้นหาชื่อลูกอม" aria-label="ค้นหา">
+    <select id="cat" aria-label="ประเภท"></select>
+    <input id="min" type="number" min="0" placeholder="ราคาต่ำสุด" aria-label="ราคาต่ำสุด">
+    <input id="max" type="number" min="0" placeholder="ราคาสูงสุด" aria-label="ราคาสูงสุด">
+  </div>
+  <div id="grid"></div>
+  <form class="box" id="form">
+    <h2>เพิ่มสินค้า</h2>
+    <div class="row">
+      <input name="name" required maxlength="40" placeholder="ชื่อสินค้า" aria-label="ชื่อสินค้า">
+      <input name="price" required type="number" min="1" step="0.01" placeholder="ราคา (บาท)" aria-label="ราคา">
+      <select name="cat" aria-label="ประเภทสินค้า"><option>ผลไม้</option><option>มิ้นต์</option><option>นม</option><option>เคี้ยวหนึบ</option></select>
+      <input name="color" type="color" value="#8a4fd0" aria-label="สีลูกอม">
+    </div>
+    <button class="main">เพิ่มสินค้า</button>
+  </form>
+</section>
+<aside class="box">
+  <h2>ตะกร้าของคุณ</h2>
+  <div id="cart"></div>
+  <p class="price" id="total" aria-live="polite"></p>
+  <button id="clear">ล้างตะกร้า</button>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let items=load('candy-items',[
+ {id:1,name:'ลูกอมสตรอว์เบอร์รี',price:25,cat:'ผลไม้',color:'#e0386b'},
+ {id:2,name:'ลูกอมมิ้นต์เย็นซ่า',price:20,cat:'มิ้นต์',color:'#1fa98a'},
+ {id:3,name:'ลูกอมนมฮอกไกโด',price:35,cat:'นม',color:'#d9a441'},
+ {id:4,name:'ลูกอมเลมอนเปรี้ยวจี๊ด',price:15,cat:'ผลไม้',color:'#d8b800'},
+ {id:5,name:'กัมมี่องุ่นหนึบ',price:45,cat:'เคี้ยวหนึบ',color:'#7b46c2'}]);
+let cart=load('candy-cart',{});
+const save=()=>{try{localStorage.setItem('candy-items',JSON.stringify(items));localStorage.setItem('candy-cart',JSON.stringify(cart))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const baht=n=>n.toLocaleString('th-TH',{maximumFractionDigits:2})+' บาท';
+function cats(){const v=$('cat').value;$('cat').innerHTML='<option value="">ทุกประเภท</option>'+[...new Set(items.map(p=>p.cat))].map(c=>`<option>${esc(c)}</option>`).join('');$('cat').value=v}
+function grid(){
+ const q=$('q').value.trim().toLowerCase(),c=$('cat').value,min=+$('min').value||0,max=$('max').value===''?Infinity:+$('max').value;
+ $('grid').innerHTML=items.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.cat===c)&&p.price>=min&&p.price<=max).map(p=>
+ `<article class="item"><div class="candy" style="--c:${esc(p.color)}"></div><h3>${esc(p.name)}</h3><div>${esc(p.cat)}</div><div class="price">${baht(p.price)}</div><button class="main" data-add="${p.id}">Add to cart</button></article>`).join('')||'<p>ไม่พบสินค้า ลองเปลี่ยนคำค้นหรือช่วงราคา</p>';
+}
+function drawCart(){
+ let total=0,n=0;
+ $('cart').innerHTML=items.filter(p=>cart[p.id]).map(p=>{const k=cart[p.id];total+=p.price*k;n+=k;
+ return `<div class="line"><span>${esc(p.name)}<br>${baht(p.price*k)}</span><button data-dec="${p.id}" aria-label="ลด">−</button>${k}<button data-add="${p.id}" aria-label="เพิ่ม">+</button></div>`}).join('')||'<p>ยังไม่มีลูกอมในตะกร้า</p>';
+ $('total').textContent=`รวม ${n} ชิ้น ${baht(total)}`;
+}
+document.addEventListener('click',e=>{
+ const a=e.target.dataset.add,d=e.target.dataset.dec;
+ if(a)cart[a]=(cart[a]||0)+1;
+ else if(d){if(--cart[d]<1)delete cart[d]}
+ else if(e.target.id==='clear')cart={};
+ else return;
+ save();drawCart();
+});
+['q','cat','min','max'].forEach(i=>$(i).addEventListener('input',grid));
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target),name=f.get('name').trim();
+ if(!name)return;
+ items.push({id:Date.now(),name,price:+f.get('price'),cat:f.get('cat'),color:f.get('color')});
+ e.target.reset();['q','cat','min','max'].forEach(i=>$(i).value='');
+ save();cats();grid();
+});
+cats();grid();drawCart();
+</script>
+</body>
+</html>
